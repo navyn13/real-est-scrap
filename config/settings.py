@@ -13,3 +13,8 @@ JUSTDIAL_BULK_BASE_URL = (
 JUSTDIAL_BULK_MAX_PAGES = 999
 # Pages fetched in parallel per batch (e.g. 1–8 at once, then 9–16, …)
 CONCURRENT_PAGES = 8
+
+REALESTATEINDIA_BULK_BASE_URL = (
+    "https://www.realestateindia.com/building-contractors-in-mumbai.htm"
+)
+REALESTATEINDIA_BULK_MAX_PAGES = 18

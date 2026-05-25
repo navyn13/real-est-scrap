@@ -46,6 +46,19 @@ def main() -> int:
         default=None,
         help=f"Parallel page fetches per batch (default: {CONCURRENT_PAGES})",
     )
+    ap.add_argument(
+        "--limit",
+        type=int,
+        default=None,
+        help="Max profiles to scrape (realestateindia_bulk)",
+    )
+    ap.add_argument(
+        "--phones",
+        type=str,
+        default="false",
+        choices=["true", "false"],
+        help="Fetch phone via View Contact popup (realestateindia_bulk, slower)",
+    )
     args = ap.parse_args()
 
     to_run = SCRIPTS
@@ -68,6 +81,14 @@ def main() -> int:
                 "headless": headless,
                 "url": args.url,
                 "workers": args.workers if args.workers is not None else CONCURRENT_PAGES,
+            }
+        elif script.name == "realestateindia_bulk":
+            kwargs = {
+                "pages": args.pages if args.pages is not None else 18,
+                "headless": headless,
+                "url": args.url,
+                "limit": args.limit,
+                "phones": args.phones.lower() == "true",
             }
         code = script.run(**{k: v for k, v in kwargs.items() if v is not None})
         if code != 0:
